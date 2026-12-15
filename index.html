@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rèn Luyện Phản Xạ Bảng Chia (2 - 9) • Lớp 3A10</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #fef9c3 100%);
+            min-height: 100vh;
+            user-select: none;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 12px 32px -4px rgba(14, 116, 144, 0.12);
+        }
+        .btn-bounce {
+            transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease;
+        }
+        .btn-bounce:active {
+            transform: scale(0.95);
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            50% { transform: translateX(8px); }
+            75% { transform: translateX(-6px); }
+        }
+        .animate-shake {
+            animation: shake 0.35s ease-in-out;
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.85); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 999px; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="text-slate-800 flex flex-col justify-between">
+
+    <!-- TOP NAVIGATION BAR -->
+    <header class="w-full max-w-5xl mx-auto px-4 pt-4 pb-2 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 text-white flex items-center justify-center font-black text-xl shadow-md">
+                ÷
+            </div>
+            <div>
+                <h1 class="font-extrabold text-base sm:text-lg text-sky-900 leading-tight">Phản Xạ Bảng Chia (2 → 9)</h1>
+                <p class="text-xs font-semibold text-sky-600">Lớp 3A10 • Chinh phục 100 câu hỏi</p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+            <!-- Sound Toggle -->
+            <button id="sound-toggle" type="button" class="p-2.5 rounded-xl bg-white/80 hover:bg-white text-sky-700 border border-sky-100 shadow-sm transition" title="Bật/Tắt âm thanh">
+                🔊
+            </button>
+            <!-- Teacher Private Stats Trigger (Locked by password) -->
+            <button id="btn-open-teacher" type="button" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs sm:text-sm border border-amber-300 shadow-sm transition">
+                <span>🔒</span>
+                <span>Thống kê Lớp 3A10</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="w-full max-w-4xl mx-auto px-4 py-4 flex-grow flex flex-col justify-center">
+
+        <!-- ==================== SCREEN 1: INTRO, MEMORIZATION & LOGIN ==================== -->
+        <section id="screen-intro" class="space-y-5 animate-pop">
+            <!-- Student Login Card -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 text-center">
+                <span class="inline-block px-3 py-1 rounded-full bg-sky-100 text-sky-700 font-extrabold text-xs uppercase tracking-wider mb-2">
+                    Thử thách Toán lớp 3 • Lớp 3A10
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-black text-slate-800 mb-2">
+                    Sẵn sàng bứt phá 100 câu bảng chia?
+                </h2>
+                <p class="text-sm sm:text-base text-slate-500 max-w-xl mx-auto mb-6">
+                    Nhập họ và tên của em để bắt đầu luyện phản xạ nhanh với các bảng chia từ <strong>2 đến 9</strong>. Có thể dừng & lưu điểm bất kỳ lúc nào!
+                </p>
+
+                <div class="max-w-md mx-auto space-y-4">
+                    <div class="text-left">
+                        <label for="student-name" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1.5 ml-1">
+                            Họ và tên học sinh (Lớp 3A10)
+                        </label>
+                        <input type="text" id="student-name" placeholder="Ví dụ: Nguyễn Minh Khang..." 
+                            class="w-full px-4 py-3.5 rounded-2xl border-2 border-sky-200 focus:border-sky-500 focus:outline-none text-base font-bold text-slate-800 bg-white shadow-inner transition"
+                            autocomplete="off">
+                        <p id="name-error" class="hidden text-rose-500 text-xs font-bold mt-1.5 ml-1">
+                            ⚠️ Em hãy nhập họ và tên trước khi bắt đầu nhé!
+                        </p>
+                    </div>
+
+                    <button id="btn-start-quiz" type="button" class="btn-bounce w-full py-4 rounded-2xl bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 hover:from-sky-600 hover:to-indigo-700 text-white font-black text-lg shadow-lg shadow-sky-300/50 flex items-center justify-center gap-2">
+                        <span>🚀 Bắt Đầu Thử Thách 100 Câu</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Interactive Division Table & Tips (Pre-game Warmup) -->
+            <div class="glass-card rounded-3xl p-5 sm:p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h3 class="font-extrabold text-base sm:text-lg text-slate-800 flex items-center gap-2">
+                            <span>💡</span> Bí kíp ghi nhớ nhanh & Ôn tập bảng chia
+                        </h3>
+                        <p class="text-xs text-slate-500">Chọn một bảng chia bên dưới để ôn nhẩm trước khi thi đấu</p>
+                    </div>
+                    <div class="bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-xl text-xs font-bold text-amber-800">
+                        Mẹo: Muốn tìm <span class="text-rose-600">24 : 6 = ?</span> Hãy nhẩm <span class="text-emerald-700">6 × 4 = 24</span>!
+                    </div>
+                </div>
+
+                <!-- Table Selector Tabs (2 to 9) -->
+                <div id="table-tabs" class="flex flex-wrap gap-1.5 sm:gap-2 mb-4">
+                    <!-- Injected by JS -->
+                </div>
+
+                <!-- Division Table Grid Display -->
+                <div id="table-display" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+                    <!-- Injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SCREEN 2: ACTIVE 100-QUESTION REFLEX QUIZ ==================== -->
+        <section id="screen-quiz" class="hidden space-y-4">
+            <!-- Top HUD: Progress, Score, Streak, Stop/Pause -->
+            <div class="glass-card rounded-2xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="bg-sky-100 text-sky-800 px-3 py-1.5 rounded-xl font-black text-sm sm:text-base">
+                        Câu <span id="hud-current">1</span>/100
+                    </div>
+                    <div class="text-xs sm:text-sm font-bold text-slate-600 truncate max-w-[140px] sm:max-w-[200px]">
+                        👤 <span id="hud-name">Học sinh</span>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Streak Badge -->
+                    <div id="hud-streak-box" class="bg-orange-100 text-orange-700 px-3 py-1.5 rounded-xl font-extrabold text-xs sm:text-sm flex items-center gap-1">
+                        <span>🔥</span> <span id="hud-streak">0</span>
+                    </div>
+                    <!-- Score Badge -->
+                    <div class="bg-emerald-100 text-emerald-800 px-3 py-1.5 rounded-xl font-extrabold text-xs sm:text-sm">
+                        Đúng: <span id="hud-correct">0</span>
+                    </div>
+                    <!-- Pause / Save & Quit button -->
+                    <button id="btn-pause-quiz" type="button" class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-800 font-extrabold text-xs transition flex items-center gap-1" title="Tạm dừng hoặc Lưu điểm sớm">
+                        <span>⏸️</span>
+                        <span class="hidden sm:inline">Dừng / Lưu</span>
+                    </button>
+                </div>
+
+                <!-- Overall Progress Bar -->
+                <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+                    <div id="hud-progress-bar" class="bg-gradient-to-r from-sky-400 to-emerald-500 h-full transition-all duration-300" style="width: 1%;"></div>
+                </div>
+            </div>
+
+            <!-- Question & Reflex Timer Card -->
+            <div id="question-card" class="glass-card rounded-3xl p-6 sm:p-10 text-center relative overflow-hidden">
+                <!-- Reflex Countdown Bar (8 seconds per question) -->
+                <div class="absolute top-0 left-0 w-full h-2 bg-slate-100">
+                    <div id="reflex-timer-bar" class="h-full bg-amber-400 transition-all duration-100 ease-linear" style="width: 100%;"></div>
+                </div>
+
+                <div class="flex justify-between items-center text-xs font-bold text-slate-400 mb-4">
+                    <span id="table-badge" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600">Bảng chia 2</span>
+                    <span id="timer-text" class="text-amber-600 font-extrabold">⏱️ 8.0s</span>
+                </div>
+
+                <!-- Main Division Equation -->
+                <div class="my-4 sm:my-6">
+                    <div id="question-text" class="text-5xl sm:text-7xl font-black text-slate-800 tracking-tight">
+                        18 : 2 = <span class="text-sky-500">?</span>
+                    </div>
+                    <p id="feedback-hint" class="h-6 mt-3 text-sm sm:text-base font-extrabold text-transparent transition-all">
+                        Chính xác!
+                    </p>
+                </div>
+
+                <!-- 4 Large Reflex Options -->
+                <div id="options-grid" class="grid grid-cols-2 gap-3 sm:gap-4 max-w-lg mx-auto mt-4">
+                    <!-- 4 buttons injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SCREEN 3: FINAL SUMMARY & CERTIFICATE ==================== -->
+        <section id="screen-result" class="hidden glass-card rounded-3xl p-6 sm:p-10 text-center animate-pop">
+            <div id="result-trophy" class="text-6xl mb-3">🏆</div>
+            <h2 class="text-2xl sm:text-3xl font-black text-slate-800 mb-1">Hoàn Thành Thử Thách!</h2>
+            <p id="result-student-info" class="text-sm sm:text-base font-bold text-sky-700 mb-6">
+                Học sinh: ... • Lớp 3A10
+            </p>
+
+            <!-- Stats Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-2xl mx-auto mb-6">
+                <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4">
+                    <div class="text-xs font-bold text-emerald-700 uppercase">Số câu đúng</div>
+                    <div id="res-correct" class="text-2xl sm:text-3xl font-black text-emerald-600 mt-1">0/100</div>
+                </div>
+                <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4">
+                    <div class="text-xs font-bold text-sky-700 uppercase">Điểm số</div>
+                    <div id="res-score" class="text-2xl sm:text-3xl font-black text-sky-600 mt-1">0.0</div>
+                </div>
+                <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4">
+                    <div class="text-xs font-bold text-amber-700 uppercase">Tốc độ TB</div>
+                    <div id="res-speed" class="text-2xl sm:text-3xl font-black text-amber-600 mt-1">0.0s</div>
+                </div>
+                <div class="bg-purple-50 border border-purple-200 rounded-2xl p-4">
+                    <div class="text-xs font-bold text-purple-700 uppercase">Chuỗi đúng</div>
+                    <div id="res-streak" class="text-2xl sm:text-3xl font-black text-purple-600 mt-1">0</div>
+                </div>
+            </div>
+
+            <!-- Evaluation Message -->
+            <div id="res-comment" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 max-w-xl mx-auto mb-7 text-sm sm:text-base font-semibold text-slate-700">
+                Tuyệt vời! Em đã thuộc nằm lòng bảng chia từ 2 đến 9!
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <button id="btn-new-session" type="button" class="btn-bounce bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-extrabold px-6 py-3.5 rounded-xl shadow-lg shadow-emerald-200 flex items-center gap-2">
+                    <span>🔄</span> Luyện tập lượt mới
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- CUSTOM PAUSE / EARLY SAVE MODAL -->
+    <div id="quit-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl animate-pop">
+            <div class="text-4xl mb-3">⏸️</div>
+            <h3 class="text-xl font-extrabold text-slate-800 mb-2">Em muốn tạm dừng bài làm?</h3>
+            <p class="text-sm text-slate-500 mb-6">Em có thể chọn <strong>Dừng & Lưu kết quả</strong> tại câu hiện tại để ghi nhận điểm vào bảng thành tích lớp 3A10 nhé!</p>
+            <div class="flex flex-col gap-2.5">
+                <button id="btn-resume-quiz" type="button" class="w-full py-3 rounded-xl font-bold bg-sky-600 hover:bg-sky-700 text-white shadow-sm">▶️ Tiếp tục làm bài</button>
+                <button id="btn-save-early" type="button" class="w-full py-3 rounded-xl font-bold bg-emerald-500 hover:bg-emerald-600 text-white shadow-sm">💾 Dừng & Lưu kết quả hiện tại</button>
+                <button id="btn-cancel-quiz" type="button" class="w-full py-2.5 rounded-xl font-bold bg-slate-100 hover:bg-rose-50 text-slate-500 hover:text-rose-600 text-xs">Hủy lượt làm (không lưu)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TEACHER PRIVATE STATS MODAL -->
+    <div id="teacher-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden animate-pop">
+            <!-- Modal Header -->
+            <div class="px-6 py-4 bg-slate-800 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <span class="text-xl">📊</span>
+                    <div>
+                        <h3 class="font-extrabold text-base sm:text-lg">Bảng Thống Kê Riêng Tư • Lớp 3A10</h3>
+                        <p class="text-xs text-slate-300">Khu vực dành riêng cho Giáo viên theo dõi kết quả học sinh</p>
+                    </div>
+                </div>
+                <button id="btn-close-teacher" type="button" class="w-8 h-8 rounded-full bg-slate-700 hover:bg-slate-600 flex items-center justify-center font-bold">✕</button>
+            </div>
+
+            <!-- Password Lock View -->
+            <div id="teacher-lock-view" class="p-8 text-center my-auto">
+                <div class="w-16 h-16 bg-amber-100 text-amber-600 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-4">🔐</div>
+                <h4 class="text-xl font-extrabold text-slate-800 mb-1">Xác nhận quyền Giáo viên</h4>
+                <p class="text-sm text-slate-500 mb-5">Vui lòng nhập mật khẩu quản lý để mở khóa bảng thống kê lớp 3A10.</p>
+                
+                <div class="max-w-xs mx-auto">
+                    <input type="password" id="teacher-pwd" placeholder="Nhập mật khẩu..." 
+                        class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-amber-500 focus:outline-none text-center font-bold text-lg mb-2">
+                    <p id="pwd-error" class="hidden text-rose-500 text-xs font-bold mb-3">❌ Mật khẩu không chính xác!</p>
+                    <button id="btn-unlock-teacher" type="button" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold shadow-md transition">
+                        Mở khóa Thống kê
+                    </button>
+                </div>
+            </div>
+
+            <!-- Unlocked Stats View -->
+            <div id="teacher-data-view" class="hidden flex-col flex-grow overflow-hidden">
+                <!-- Summary Metrics -->
+                <div class="grid grid-cols-3 gap-3 p-4 bg-slate-50 border-b border-slate-200">
+                    <div class="bg-white p-3 rounded-xl border border-slate-200 text-center">
+                        <div class="text-xs font-bold text-slate-500">Tổng lượt làm bài</div>
+                        <div id="stat-total-attempts" class="text-xl sm:text-2xl font-black text-sky-600">0</div>
+                    </div>
+                    <div class="bg-white p-3 rounded-xl border border-slate-200 text-center">
+                        <div class="text-xs font-bold text-slate-500">Số học sinh tham gia</div>
+                        <div id="stat-unique-students" class="text-xl sm:text-2xl font-black text-emerald-600">0</div>
+                    </div>
+                    <div class="bg-white p-3 rounded-xl border border-slate-200 text-center">
+                        <div class="text-xs font-bold text-slate-500">Điểm TB lớp 3A10</div>
+                        <div id="stat-avg-score" class="text-xl sm:text-2xl font-black text-amber-600">0.0</div>
+                    </div>
+                </div>
+
+                <!-- Filter & Actions Bar -->
+                <div class="px-4 py-3 bg-white border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                    <input type="text" id="filter-student" placeholder="🔍 Tìm tên học sinh lớp 3A10..." 
+                        class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-semibold focus:outline-none focus:border-sky-400 w-full sm:w-64">
+                    
+                    <div class="flex items-center gap-2">
+                        <button id="btn-export-csv" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-sm">
+                            <span>📥</span> Xuất Excel (CSV)
+                        </button>
+                        <button id="btn-lock-teacher" type="button" class="px-3.5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-extrabold">
+                            🔒 Khóa lại
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Records Table -->
+                <div class="overflow-y-auto flex-grow p-4">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b-2 border-slate-200 text-xs font-extrabold text-slate-500 uppercase">
+                                <th class="py-2.5 px-3">STT</th>
+                                <th class="py-2.5 px-3">Họ và tên (3A10)</th>
+                                <th class="py-2.5 px-3 text-center">Lần làm</th>
+                                <th class="py-2.5 px-3 text-center">Số câu đúng</th>
+                                <th class="py-2.5 px-3 text-center">Điểm</th>
+                                <th class="py-2.5 px-3 text-center">Tốc độ TB</th>
+                                <th class="py-2.5 px-3 text-right">Thời gian / Ghi chú</th>
+                            </tr>
+                        </thead>
+                        <tbody id="stats-table-body" class="text-sm font-semibold text-slate-700 divide-y divide-slate-100">
+                            <!-- Rows injected by JS -->
+                        </tbody>
+                    </table>
+                    <div id="empty-stats-msg" class="hidden text-center py-10 text-slate-400 font-bold">
+                        Chưa có dữ liệu làm bài nào được ghi nhận.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center py-3 text-xs font-semibold text-slate-400">
+        Ứng dụng Luyện Phản Xạ Bảng Chia • Dành riêng cho học sinh Lớp 3A10
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        (function () {
+            "use strict";
+
+            // --- CONSTANTS & STATE ---
+            var TOTAL_QUESTIONS = 100;
+            var TIME_PER_QUESTION = 8.0;
+            var TEACHER_PASSCODE = "Yan";
+
+            var currentStudent = "";
+            var questions = [];
+            var currentIndex = 0;
+            var correctCount = 0;
+            var currentStreak = 0;
+            var maxStreak = 0;
+            var totalTimeTaken = 0;
+            var questionStartTime = 0;
+            var timerInterval = null;
+            var isAnswering = false;
+            var soundEnabled = true;
+            var isTeacherUnlocked = false;
+
+            // In-memory store for Teacher's Private Stats (Class 3A10)
+            var classRecords = [];
+
+            // --- SOUND EFFECTS (Web Audio API) ---
+            var audioCtx = null;
+            function playSound(type) {
+                if (!soundEnabled) return;
+                try {
+                    if (!audioCtx) {
+                        var AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                        if (AudioContextClass) {
+                            audioCtx = new AudioContextClass();
+                        }
+                    }
+                    if (!audioCtx) return;
+                    if (audioCtx.state === 'suspended') audioCtx.resume();
+
+                    var osc = audioCtx.createOscillator();
+                    var gain = audioCtx.createGain();
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+
+                    var now = audioCtx.currentTime;
+                    if (type === 'correct') {
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(523.25, now);
+                        osc.frequency.setValueAtTime(659.25, now + 0.08);
+                        gain.gain.setValueAtTime(0.15, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+                        osc.start(now);
+                        osc.stop(now + 0.25);
+                    } else if (type === 'wrong') {
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(220, now);
+                        osc.frequency.setValueAtTime(175, now + 0.12);
+                        gain.gain.setValueAtTime(0.18, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+                        osc.start(now);
+                        osc.stop(now + 0.3);
+                    } else if (type === 'finish') {
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(523.25, now);
+                        osc.frequency.setValueAtTime(659.25, now + 0.1);
+                        osc.frequency.setValueAtTime(783.99, now + 0.2);
+                        osc.frequency.setValueAtTime(1046.5, now + 0.3);
+                        gain.gain.setValueAtTime(0.18, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
+                        osc.start(now);
+                        osc.stop(now + 0.6);
+                    }
+                } catch (e) {
+                    // Ignore audio restriction errors
+                }
+            }
+
+            // --- NAVIGATION HELPER ---
+            function showScreen(screenId) {
+                var screens = ['screen-intro', 'screen-quiz', 'screen-result'];
+                for (var i = 0; i < screens.length; i++) {
+                    var el = document.getElementById(screens[i]);
+                    if (el) el.classList.add('hidden');
+                }
+                var target = document.getElementById(screenId);
+                if (target) target.classList.remove('hidden');
+            }
+
+            // --- WARMUP DIVISION TABLES (2 TO 9) ---
+            function initDivisionTables() {
+                var tabsContainer = document.getElementById('table-tabs');
+                if (!tabsContainer) return;
+                tabsContainer.innerHTML = '';
+
+                for (var d = 2; d <= 9; d++) {
+                    (function (divisor) {
+                        var btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.textContent = 'Bảng chia ' + divisor;
+                        btn.className = 'table-tab px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition ' +
+                            (divisor === 2 ? 'bg-sky-600 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-sky-100');
+                        btn.addEventListener('click', function () {
+                            renderDivisionTable(divisor, btn);
+                        });
+                        tabsContainer.appendChild(btn);
+                    })(d);
+                }
+                renderDivisionTable(2, tabsContainer.firstChild);
+            }
+
+            function renderDivisionTable(divisor, activeBtn) {
+                var allTabs = document.querySelectorAll('.table-tab');
+                for (var i = 0; i < allTabs.length; i++) {
+                    allTabs[i].className = 'table-tab px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition bg-slate-100 text-slate-600 hover:bg-sky-100';
+                }
+                if (activeBtn) {
+                    activeBtn.className = 'table-tab px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition bg-sky-600 text-white shadow-sm';
+                }
+
+                var grid = document.getElementById('table-display');
+                if (!grid) return;
+                grid.innerHTML = '';
+
+                for (var q = 1; q <= 10; q++) {
+                    var dividend = divisor * q;
+                    var item = document.createElement('div');
+                    item.className = 'bg-sky-50/80 border border-sky-100 rounded-xl py-2 px-3 text-center font-extrabold text-sm sm:text-base text-slate-700 hover:bg-sky-100 transition';
+                    item.innerHTML = dividend + ' : ' + divisor + ' = <span class="text-sky-600">' + q + '</span>';
+                    grid.appendChild(item);
+                }
+            }
+
+            // --- QUESTION GENERATOR (100 BALANCED QUESTIONS FROM TABLES 2..9) ---
+            function generate100Questions() {
+                var pool = [];
+                for (var divisor = 2; divisor <= 9; divisor++) {
+                    for (var quotient = 1; quotient <= 10; quotient++) {
+                        pool.push({
+                            dividend: divisor * quotient,
+                            divisor: divisor,
+                            answer: quotient
+                        });
+                    }
+                }
+
+                // Shuffle base 80 facts
+                for (var i = pool.length - 1; i > 0; i--) {
+                    var j = Math.floor(Math.random() * (i + 1));
+                    var temp = pool[i];
+                    pool[i] = pool[j];
+                    pool[j] = temp;
+                }
+
+                // Add 20 extra harder facts (tables 6, 7, 8, 9) to reach 100 questions
+                var extraPool = [];
+                for (var d = 6; d <= 9; d++) {
+                    for (var q = 3; q <= 9; q++) {
+                        extraPool.push({ dividend: d * q, divisor: d, answer: q });
+                    }
+                }
+                for (var k = extraPool.length - 1; k > 0; k--) {
+                    var r = Math.floor(Math.random() * (k + 1));
+                    var t = extraPool[k];
+                    extraPool[k] = extraPool[r];
+                    extraPool[r] = t;
+                }
+
+                var combined = pool.concat(extraPool.slice(0, 20));
+                for (var m = combined.length - 1; m > 0; m--) {
+                    var n = Math.floor(Math.random() * (m + 1));
+                    var tmp = combined[m];
+                    combined[m] = combined[n];
+                    combined[n] = tmp;
+                }
+
+                return combined.slice(0, TOTAL_QUESTIONS);
+            }
+
+            function generateOptions(correctAnswer) {
+                var opts = [correctAnswer];
+                var candidates = [
+                    correctAnswer - 1,
+                    correctAnswer + 1,
+                    correctAnswer - 2,
+                    correctAnswer + 2
+                ];
+
+                for (var i = 0; i < candidates.length; i++) {
+                    var val = candidates[i];
+                    if (val >= 1 && val <= 10 && opts.indexOf(val) === -1 && opts.length < 4) {
+                        opts.push(val);
+                    }
+                }
+
+                while (opts.length < 4) {
+                    var rand = Math.floor(Math.random() * 10) + 1;
+                    if (opts.indexOf(rand) === -1) {
+                        opts.push(rand);
+                    }
+                }
+
+                for (var j = opts.length - 1; j > 0; j--) {
+                    var k = Math.floor(Math.random() * (j + 1));
+                    var tmp = opts[j];
+                    opts[j] = opts[k];
+                    opts[k] = tmp;
+                }
+                return opts;
+            }
+
+            // --- START CHALLENGE ---
+            function startChallenge() {
+                var nameInput = document.getElementById('student-name');
+                var nameVal = nameInput ? nameInput.value.trim() : "";
+                var errEl = document.getElementById('name-error');
+
+                if (!nameVal) {
+                    if (errEl) errEl.classList.remove('hidden');
+                    if (nameInput) nameInput.focus();
+                    return;
+                }
+                if (errEl) errEl.classList.add('hidden');
+
+                currentStudent = nameVal;
+                questions = generate100Questions();
+                currentIndex = 0;
+                correctCount = 0;
+                currentStreak = 0;
+                maxStreak = 0;
+                totalTimeTaken = 0;
+
+                document.getElementById('hud-name').textContent = currentStudent;
+                document.getElementById('hud-correct').textContent = '0';
+                document.getElementById('hud-streak').textContent = '0';
+
+                showScreen('screen-quiz');
+                renderQuestion();
+            }
+
+            function renderQuestion() {
+                if (currentIndex >= TOTAL_QUESTIONS) {
+                    finishChallenge(false);
+                    return;
+                }
+
+                isAnswering = true;
+                var q = questions[currentIndex];
+
+                document.getElementById('hud-current').textContent = currentIndex + 1;
+                document.getElementById('hud-progress-bar').style.width = ((currentIndex + 1) / TOTAL_QUESTIONS) * 100 + '%';
+                document.getElementById('table-badge').textContent = 'Bảng chia ' + q.divisor;
+                document.getElementById('question-text').innerHTML = q.dividend + ' : ' + q.divisor + ' = <span class="text-sky-500">?</span>';
+
+                var hintEl = document.getElementById('feedback-hint');
+                hintEl.textContent = '.';
+                hintEl.className = 'h-6 mt-3 text-sm sm:text-base font-extrabold text-transparent transition-all';
+
+                var options = generateOptions(q.answer);
+                var grid = document.getElementById('options-grid');
+                grid.innerHTML = '';
+
+                for (var i = 0; i < options.length; i++) {
+                    (function (optVal, idx) {
+                        var btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.className = 'option-btn btn-bounce py-4 sm:py-5 rounded-2xl bg-white hover:bg-sky-50 border-2 border-sky-200 hover:border-sky-400 text-2xl sm:text-3xl font-black text-slate-800 shadow-sm transition flex items-center justify-center relative';
+                        btn.innerHTML = '<span class="absolute top-2 left-3 text-xs font-bold text-slate-400">' + (idx + 1) + '</span><span>' + optVal + '</span>';
+                        btn.addEventListener('click', function () {
+                            handleAnswer(optVal, btn);
+                        });
+                        grid.appendChild(btn);
+                    })(options[i], i);
+                }
+
+                startQuestionTimer();
+            }
+
+            function startQuestionTimer() {
+                clearInterval(timerInterval);
+                questionStartTime = Date.now();
+                var timerBar = document.getElementById('reflex-timer-bar');
+                var timerText = document.getElementById('timer-text');
+
+                timerBar.style.width = '100%';
+                timerBar.className = 'h-full bg-amber-400 transition-all duration-100 ease-linear';
+
+                timerInterval = setInterval(function () {
+                    var elapsed = (Date.now() - questionStartTime) / 1000;
+                    var remaining = Math.max(0, TIME_PER_QUESTION - elapsed);
+                    var pct = (remaining / TIME_PER_QUESTION) * 100;
+
+                    timerBar.style.width = pct + '%';
+                    timerText.textContent = '⏱️ ' + remaining.toFixed(1) + 's';
+
+                    if (pct < 30) {
+                        timerBar.className = 'h-full bg-rose-500 transition-all duration-100 ease-linear';
+                    }
+
+                    if (remaining <= 0) {
+                        clearInterval(timerInterval);
+                        handleTimeout();
+                    }
+                }, 100);
+            }
+
+            function handleAnswer(selectedVal, btnEl) {
+                if (!isAnswering) return;
+                isAnswering = false;
+                clearInterval(timerInterval);
+
+                var elapsed = Math.min(TIME_PER_QUESTION, (Date.now() - questionStartTime) / 1000);
+                totalTimeTaken += elapsed;
+
+                var q = questions[currentIndex];
+                var isCorrect = (selectedVal === q.answer);
+                var hintEl = document.getElementById('feedback-hint');
+                var allBtns = document.querySelectorAll('.option-btn');
+
+                for (var i = 0; i < allBtns.length; i++) {
+                    allBtns[i].disabled = true;
+                }
+
+                if (isCorrect) {
+                    playSound('correct');
+                    correctCount++;
+                    currentStreak++;
+                    if (currentStreak > maxStreak) maxStreak = currentStreak;
+
+                    btnEl.className = 'option-btn py-4 sm:py-5 rounded-2xl bg-emerald-500 border-2 border-emerald-600 text-2xl sm:text-3xl font-black text-white shadow-md flex items-center justify-center relative';
+                    document.getElementById('question-text').innerHTML = q.dividend + ' : ' + q.divisor + ' = <span class="text-emerald-600">' + q.answer + '</span>';
+
+                    hintEl.textContent = elapsed <= 2.5 ? '⚡ Siêu phản xạ! Tuyệt vời!' : '✅ Chính xác!';
+                    hintEl.className = 'h-6 mt-3 text-sm sm:text-base font-extrabold text-emerald-600 transition-all';
+                } else {
+                    playSound('wrong');
+                    currentStreak = 0;
+
+                    btnEl.className = 'option-btn py-4 sm:py-5 rounded-2xl bg-rose-500 border-2 border-rose-600 text-2xl sm:text-3xl font-black text-white shadow-md flex items-center justify-center relative animate-shake';
+
+                    for (var j = 0; j < allBtns.length; j++) {
+                        var spanEl = allBtns[j].querySelector('span:last-child');
+                        if (spanEl && parseInt(spanEl.textContent, 10) === q.answer) {
+                            allBtns[j].className = 'option-btn py-4 sm:py-5 rounded-2xl bg-emerald-500 border-2 border-emerald-600 text-2xl sm:text-3xl font-black text-white shadow-md flex items-center justify-center relative';
+                        }
+                    }
+
+                    document.getElementById('question-text').innerHTML = q.dividend + ' : ' + q.divisor + ' = <span class="text-rose-600">' + q.answer + '</span>';
+                    hintEl.textContent = '❌ Chưa đúng! Nhớ: ' + q.divisor + ' × ' + q.answer + ' = ' + q.dividend;
+                    hintEl.className = 'h-6 mt-3 text-sm sm:text-base font-extrabold text-rose-600 transition-all';
+                }
+
+                document.getElementById('hud-correct').textContent = correctCount;
+                document.getElementById('hud-streak').textContent = currentStreak;
+
+                setTimeout(function () {
+                    currentIndex++;
+                    renderQuestion();
+                }, isCorrect ? 550 : 1200);
+            }
+
+            function handleTimeout() {
+                if (!isAnswering) return;
+                isAnswering = false;
+                playSound('wrong');
+
+                totalTimeTaken += TIME_PER_QUESTION;
+                currentStreak = 0;
+                document.getElementById('hud-streak').textContent = '0';
+
+                var q = questions[currentIndex];
+                var allBtns = document.querySelectorAll('.option-btn');
+                for (var i = 0; i < allBtns.length; i++) {
+                    allBtns[i].disabled = true;
+                    var spanEl = allBtns[i].querySelector('span:last-child');
+                    if (spanEl && parseInt(spanEl.textContent, 10) === q.answer) {
+                        allBtns[i].className = 'option-btn py-4 sm:py-5 rounded-2xl bg-emerald-500 border-2 border-emerald-600 text-2xl sm:text-3xl font-black text-white shadow-md flex items-center justify-center relative';
+                    }
+                }
+
+                document.getElementById('question-text').innerHTML = q.dividend + ' : ' + q.divisor + ' = <span class="text-amber-600">' + q.answer + '</span>';
+                var hintEl = document.getElementById('feedback-hint');
+                hintEl.textContent = '⏰ Hết giờ! Đáp án đúng là ' + q.answer;
+                hintEl.className = 'h-6 mt-3 text-sm sm:text-base font-extrabold text-amber-600 transition-all';
+
+                setTimeout(function () {
+                    currentIndex++;
+                    renderQuestion();
+                }, 1100);
+            }
+
+            // --- FINISH & EARLY SAVE HANDLERS ---
+            function finishChallenge(isEarlyStop) {
+                clearInterval(timerInterval);
+                playSound('finish');
+
+                var attemptedCount = isEarlyStop ? currentIndex : TOTAL_QUESTIONS;
+                var score10 = ((correctCount / TOTAL_QUESTIONS) * 10).toFixed(1);
+                var avgTime = attemptedCount > 0 ? (totalTimeTaken / attemptedCount).toFixed(1) + 's' : '0.0s';
+
+                var previousAttempts = 0;
+                for (var i = 0; i < classRecords.length; i++) {
+                    if (classRecords[i].name.toLowerCase() === currentStudent.toLowerCase()) {
+                        previousAttempts++;
+                    }
+                }
+                var attemptNumber = previousAttempts + 1;
+
+                var now = new Date();
+                var hh = String(now.getHours()).padStart(2, '0');
+                var mm = String(now.getMinutes()).padStart(2, '0');
+                var timeStr = hh + ':' + mm + ' - ' + now.getDate() + '/' + (now.getMonth() + 1);
+                var statusNote = isEarlyStop ? ' (Dừng ở câu ' + attemptedCount + '/100)' : '';
+
+                classRecords.unshift({
+                    id: Date.now(),
+                    name: currentStudent,
+                    className: '3A10',
+                    attempt: attemptNumber,
+                    correct: correctCount,
+                    attempted: attemptedCount,
+                    score: score10,
+                    avgTime: avgTime,
+                    timestamp: timeStr + statusNote
+                });
+
+                document.getElementById('result-student-info').textContent = 'Học sinh: ' + currentStudent + ' • Lớp 3A10 (Lượt làm thứ ' + attemptNumber + ')';
+                document.getElementById('res-correct').textContent = correctCount + '/100';
+                document.getElementById('res-score').textContent = score10;
+                document.getElementById('res-speed').textContent = avgTime;
+                document.getElementById('res-streak').textContent = maxStreak;
+
+                var trophyEl = document.getElementById('result-trophy');
+                var commentEl = document.getElementById('res-comment');
+
+                if (isEarlyStop) {
+                    trophyEl.textContent = '💾';
+                    commentEl.textContent = 'Đã lưu kết quả dừng sớm tại câu ' + attemptedCount + '/100! Em đạt ' + correctCount + '/100 câu đúng (' + score10 + ' điểm).';
+                } else if (correctCount >= 95) {
+                    trophyEl.textContent = '👑';
+                    commentEl.textContent = 'Xuất sắc đỉnh cao! Em là Kiện Tướng Bảng Chia của lớp 3A10 rồi!';
+                } else if (correctCount >= 80) {
+                    trophyEl.textContent = '🏆';
+                    commentEl.textContent = 'Giỏi lắm! Em nắm rất chắc bảng chia, luyện thêm chút nữa để đạt 100/100 nhé!';
+                } else {
+                    trophyEl.textContent = '🌟';
+                    commentEl.textContent = 'Cố lên nhé! Em hãy áp dụng mẹo "nhân ngược" ở trang đầu và thử lại lượt nữa nào!';
+                }
+
+                showScreen('screen-result');
+            }
+
+            function openPauseModal() {
+                clearInterval(timerInterval);
+                var modal = document.getElementById('quit-modal');
+                if (modal) modal.classList.remove('hidden');
+            }
+
+            function resumeQuiz() {
+                var modal = document.getElementById('quit-modal');
+                if (modal) modal.classList.add('hidden');
+                if (isAnswering && currentIndex < TOTAL_QUESTIONS) {
+                    startQuestionTimer();
+                }
+            }
+
+            function saveAndQuitEarly() {
+                var modal = document.getElementById('quit-modal');
+                if (modal) modal.classList.add('hidden');
+                isAnswering = false;
+                finishChallenge(true);
+            }
+
+            function cancelQuizWithoutSave() {
+                clearInterval(timerInterval);
+                isAnswering = false;
+                var modal = document.getElementById('quit-modal');
+                if (modal) modal.classList.add('hidden');
+                showScreen('screen-intro');
+            }
+
+            function startNewSession() {
+                var nameInput = document.getElementById('student-name');
+                if (nameInput) nameInput.value = '';
+                showScreen('screen-intro');
+            }
+
+            // --- TEACHER PRIVATE STATS MODAL ---
+            function openTeacherModal() {
+                document.getElementById('teacher-modal').classList.remove('hidden');
+                if (isTeacherUnlocked) {
+                    renderTeacherStats();
+                } else {
+                    document.getElementById('teacher-lock-view').classList.remove('hidden');
+                    document.getElementById('teacher-data-view').classList.add('hidden');
+                    document.getElementById('teacher-pwd').value = '';
+                    document.getElementById('pwd-error').classList.add('hidden');
+                    setTimeout(function () {
+                        document.getElementById('teacher-pwd').focus();
+                    }, 100);
+                }
+            }
+
+            function closeTeacherModal() {
+                document.getElementById('teacher-modal').classList.add('hidden');
+            }
+
+            function unlockTeacherStats() {
+                var pwdInput = document.getElementById('teacher-pwd').value.trim();
+                if (pwdInput === TEACHER_PASSCODE) {
+                    isTeacherUnlocked = true;
+                    document.getElementById('teacher-lock-view').classList.add('hidden');
+                    document.getElementById('teacher-data-view').classList.remove('hidden');
+                    renderTeacherStats();
+                } else {
+                    document.getElementById('pwd-error').classList.remove('hidden');
+                }
+            }
+
+            function lockTeacherStats() {
+                isTeacherUnlocked = false;
+                document.getElementById('teacher-lock-view').classList.remove('hidden');
+                document.getElementById('teacher-data-view').classList.add('hidden');
+                document.getElementById('teacher-pwd').value = '';
+            }
+
+            function renderTeacherStats() {
+                var filterVal = document.getElementById('filter-student').value.trim().toLowerCase();
+                var filtered = [];
+                for (var i = 0; i < classRecords.length; i++) {
+                    if (classRecords[i].name.toLowerCase().indexOf(filterVal) !== -1) {
+                        filtered.push(classRecords[i]);
+                    }
+                }
+
+                document.getElementById('stat-total-attempts').textContent = classRecords.length;
+
+                var uniqueMap = {};
+                var uniqueCount = 0;
+                var totalScoreSum = 0;
+                for (var j = 0; j < classRecords.length; j++) {
+                    var key = classRecords[j].name.toLowerCase();
+                    if (!uniqueMap[key]) {
+                        uniqueMap[key] = true;
+                        uniqueCount++;
+                    }
+                    totalScoreSum += parseFloat(classRecords[j].score);
+                }
+                document.getElementById('stat-unique-students').textContent = uniqueCount;
+                var avgClassScore = classRecords.length > 0 ? (totalScoreSum / classRecords.length).toFixed(1) : '0.0';
+                document.getElementById('stat-avg-score').textContent = avgClassScore;
+
+                var tbody = document.getElementById('stats-table-body');
+                var emptyMsg = document.getElementById('empty-stats-msg');
+                tbody.innerHTML = '';
+
+                if (filtered.length === 0) {
+                    emptyMsg.classList.remove('hidden');
+                    return;
+                }
+                emptyMsg.classList.add('hidden');
+
+                for (var k = 0; k < filtered.length; k++) {
+                    var rec = filtered[k];
+                    var tr = document.createElement('tr');
+                    tr.className = 'hover:bg-sky-50/60 transition';
+                    var scoreClass = parseFloat(rec.score) >= 8 ? 'text-emerald-600' : 'text-amber-600';
+                    tr.innerHTML =
+                        '<td class="py-3 px-3 text-slate-400">' + (k + 1) + '</td>' +
+                        '<td class="py-3 px-3 font-extrabold text-slate-800">' + rec.name + '</td>' +
+                        '<td class="py-3 px-3 text-center"><span class="px-2 py-0.5 rounded-md bg-slate-100 text-xs">Lần ' + rec.attempt + '</span></td>' +
+                        '<td class="py-3 px-3 text-center font-bold text-sky-700">' + rec.correct + '/100</td>' +
+                        '<td class="py-3 px-3 text-center font-black ' + scoreClass + '">' + rec.score + '</td>' +
+                        '<td class="py-3 px-3 text-center text-slate-500">' + rec.avgTime + '</td>' +
+                        '<td class="py-3 px-3 text-right text-xs text-slate-400">' + rec.timestamp + '</td>';
+                    tbody.appendChild(tr);
+                }
+            }
+
+            function exportStatsCSV() {
+                if (classRecords.length === 0) return;
+                var csvContent = '\uFEFFSTT,Họ và tên,Lớp,Lần làm,Số câu đúng,Điểm số,Tốc độ TB,Thời gian\n';
+                for (var i = 0; i < classRecords.length; i++) {
+                    var r = classRecords[i];
+                    csvContent += (i + 1) + ',"' + r.name + '",3A10,' + r.attempt + ',' + r.correct + '/100,' + r.score + ',' + r.avgTime + ',"' + r.timestamp + '"\n';
+                }
+                var blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+                var url = URL.createObjectURL(blob);
+                var link = document.createElement('a');
+                link.href = url;
+                link.download = 'Thong_Ke_Bang_Chia_Lop_3A10.csv';
+                link.click();
+                URL.revokeObjectURL(url);
+            }
+
+            // --- EVENT BINDINGS ---
+            document.getElementById('sound-toggle').addEventListener('click', function () {
+                soundEnabled = !soundEnabled;
+                this.textContent = soundEnabled ? '🔊' : '🔇';
+            });
+
+            document.getElementById('btn-start-quiz').addEventListener('click', startChallenge);
+            document.getElementById('student-name').addEventListener('keypress', function (e) {
+                if (e.key === 'Enter') startChallenge();
+            });
+
+            document.getElementById('btn-pause-quiz').addEventListener('click', openPauseModal);
+            document.getElementById('btn-resume-quiz').addEventListener('click', resumeQuiz);
+            document.getElementById('btn-save-early').addEventListener('click', saveAndQuitEarly);
+            document.getElementById('btn-cancel-quiz').addEventListener('click', cancelQuizWithoutSave);
+            document.getElementById('btn-new-session').addEventListener('click', startNewSession);
+
+            document.getElementById('btn-open-teacher').addEventListener('click', openTeacherModal);
+            document.getElementById('btn-close-teacher').addEventListener('click', closeTeacherModal);
+            document.getElementById('btn-unlock-teacher').addEventListener('click', unlockTeacherStats);
+            document.getElementById('btn-lock-teacher').addEventListener('click', lockTeacherStats);
+            document.getElementById('btn-export-csv').addEventListener('click', exportStatsCSV);
+            document.getElementById('filter-student').addEventListener('input', renderTeacherStats);
+
+            document.getElementById('teacher-pwd').addEventListener('keypress', function (e) {
+                if (e.key === 'Enter') unlockTeacherStats();
+            });
+
+            // Keyboard shortcuts 1-4 during quiz
+            document.addEventListener('keydown', function (e) {
+                var quizScreen = document.getElementById('screen-quiz');
+                if (!quizScreen || quizScreen.classList.contains('hidden')) return;
+                if (!isAnswering) return;
+                var keyMap = { '1': 0, '2': 1, '3': 2, '4': 3 };
+                if (Object.prototype.hasOwnProperty.call(keyMap, e.key)) {
+                    var btns = document.querySelectorAll('.option-btn');
+                    var target = btns[keyMap[e.key]];
+                    if (target) target.click();
+                }
+            });
+
+            // Initialize warmup tables
+            initDivisionTables();
+        })();
+    </script>
+</body>
+</html>
